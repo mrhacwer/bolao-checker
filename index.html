@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conferir Bolão da Virada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Conferidor de Resultados</h1>
+      <p>Cole os jogos abaixo ou carregue seu arquivo <strong>.txt</strong> para conferir.</p>
+    </header>
+
+    <section class="card">
+      <div class="campo">
+        <label for="sorteados">Números sorteados (separados por espaço, vírgula ou hífen):</label>
+        <input type="text" id="sorteados" placeholder="Ex: 04 12 23 35 48 59">
+      </div>
+
+      <div class="campo">
+        <div class="label-com-acao">
+          <label for="textoJogos">Cole os nomes e jogos aqui:</label>
+          <button type="button" id="btnLimparTexto" class="btn-secundario">Limpar texto</button>
+        </div>
+        <textarea id="textoJogos" rows="7" placeholder="Exemplo de como texto tem que ser colado.
+Aline
+03 29 30 39 44 51
+Roberto
+10 14 27 28 47 57
+08 19 26 37 44 60"></textarea>
+      </div>
+
+      <div class="divisor-ou"><span>OU CARREGUE UM ARQUIVO .TXT</span></div>
+
+      <div class="campo">
+        <input type="file" id="arquivoTxt" accept=".txt">
+        <small>Ao escolher um arquivo .txt, o conteúdo dele será carregado automaticamente na caixa acima.</small>
+      </div>
+
+      <div id="mensagemErro" class="alerta-erro oculto" role="alert"></div>
+
+      <button id="btnConferir">Conferir Jogos</button>
+    </section>
+
+    <section id="painelFiltro" class="painel-filtro oculto">
+      <div id="resumo" class="resumo"></div>
+
+      <div class="controles-filtro">
+        <div class="campo-inline">
+          <label for="filtroPessoa">Filtrar por pessoa:</label>
+          <select id="filtroPessoa">
+            <option value="TODOS">Todas as pessoas</option>
+          </select>
+        </div>
+
+        <label class="checkbox-filtro">
+          <input type="checkbox" id="filtroPremiados">
+          Mostrar apenas bilhetes premiados (ganhou + parcial)
+        </label>
+      </div>
+    </section>
+
+    <section id="listaResultados" class="resultados"></section>
+  </main>
+
+  <footer class="rodape">
+    <p>Conferidor de Bolão da Virada</p>
+    <small>Confira sempre os bilhetes oficiais no site ou aplicativo das Loterias Caixa.</small>
+    <p>Feito por AlonsoDev.</p>
+  </footer>
+
+  <script src="js/code.js"></script>
+</body>
+</html>
